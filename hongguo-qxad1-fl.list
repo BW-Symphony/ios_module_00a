@@ -1,23 +1,23 @@
-# 红果短剧去广告 - 圈X分流规则 (L1)
-# 移植自 Egern 模块：hongguo-adblock.egern.yaml
-# 使用方式：
-# 1. 本地使用：全选复制以下内容，粘贴到圈X配置文件的 [filter_local] 最顶部
-# 2. 远程订阅：上传至 GitHub/Gist 后，将直链填入 [filter_remote]
+# 红果短剧去广告 L1 分流规则（升级版）
+# 穿山甲 / Pangle 广告 SDK 全系
+HOST-KEYWORD,pangolin,REJECT
+HOST-SUFFIX,pglstatp-toutiao.com,REJECT
+HOST-SUFFIX,pglstatp-toutiao-b.com,REJECT
 
-# L1 核心：穿山甲广告平台全后缀
-host-suffix, pangolin-sdk-toutiao.com, reject
+# 字节广告素材签名域与落地页跳转
+HOST-KEYWORD,-ad-sign.byteimg.com,REJECT
+HOST,zlink.ugsdk.cn,REJECT
 
-# L1 广告渲染资源
-host, sf3-fe-tos.pglstatp-toutiao.com, reject
-host, sf6-fe-tos.pglstatp-toutiao.com, reject
+# 字节广告 API 子域
+HOST,ads3-normal.zijieapi.com,REJECT
+HOST,ads5-normal.zijieapi.com,REJECT
 
-# L1 红果内嵌的 B 站广告素材（不影响正常视频流）
-host, cm.bilibili.com, reject
-
-# L1 字节系埋点/监控
-host, i.snssdk.com, reject
-host, i-lq.snssdk.com, reject
-host, mcs.snssdk.com, reject
-
-# 可选：拼多多电商广告（如不需要可在行首加 # 注释）
-host, adim.pinduoduo.com, reject
+# 埋点与上报（若后续导致签到/领金币异常，删掉下面这组即可）
+HOST,mon.toutiaocloud.com,REJECT
+HOST,mon.toutiaocloud.net,REJECT
+HOST,i.snssdk.com,REJECT
+HOST,i-lq.snssdk.com,REJECT
+HOST,is.snssdk.com,REJECT
+HOST,is-lq.snssdk.com,REJECT
+HOST-KEYWORD,applog.fqnovel.com,REJECT
+HOST-KEYWORD,-misc.fqnovel.com,REJECT
