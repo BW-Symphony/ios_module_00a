@@ -1,0 +1,23 @@
+# 红果短剧去广告 - 圈X分流规则 (L1)
+# 移植自 Egern 模块：hongguo-adblock.egern.yaml
+# 使用方式：
+# 1. 本地使用：全选复制以下内容，粘贴到圈X配置文件的 [filter_local] 最顶部
+# 2. 远程订阅：上传至 GitHub/Gist 后，将直链填入 [filter_remote]
+
+# L1 核心：穿山甲广告平台全后缀
+host-suffix, pangolin-sdk-toutiao.com, reject
+
+# L1 广告渲染资源
+host, sf3-fe-tos.pglstatp-toutiao.com, reject
+host, sf6-fe-tos.pglstatp-toutiao.com, reject
+
+# L1 红果内嵌的 B 站广告素材（不影响正常视频流）
+host, cm.bilibili.com, reject
+
+# L1 字节系埋点/监控
+host, i.snssdk.com, reject
+host, i-lq.snssdk.com, reject
+host, mcs.snssdk.com, reject
+
+# 可选：拼多多电商广告（如不需要可在行首加 # 注释）
+host, adim.pinduoduo.com, reject
