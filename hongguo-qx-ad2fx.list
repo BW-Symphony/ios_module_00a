@@ -1,0 +1,20 @@
+#!name=红果短剧去广告 (L2 重写)
+#!desc=移植自 Egern 模块，需开启重写与 MitM 并信任证书。会拦截看广告领金币，领权益时请临时停用。
+
+# 使用方式：
+# 1. 本地使用：将下方 4 条重写规则粘贴到 [rewrite_local]，将 hostname 里的域名追加到 [mitm]
+# 2. 远程订阅：上传至 GitHub/Gist 后，将直链填入 [rewrite_remote]（支持一键开关）
+
+hostname = *.pangolin-sdk-toutiao.com, *.pglstatp-toutiao.com, gurd.snssdk.com
+
+# L2 穿山甲广告下发接口
+^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ url reject
+
+# L2 字节系 API 广告
+^https?:\/\/.+\.snssdk\.com\/api\/ad\/ url reject
+
+# L2 服务端广告配置包
+^https?:\/\/gurd\.snssdk\.com\/src\/server\/v3\/package url reject
+
+# L2 pglstatp 广告素材路径（只精确到广告目录，不误伤正文图片）
+^https?:\/\/.+\.pglstatp-toutiao\.com\/(obj|img)\/(ad-app-package|ad|ad-pattern)\/ url reject
